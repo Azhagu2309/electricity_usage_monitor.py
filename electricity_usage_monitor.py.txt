@@ -1,0 +1,33 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "time": [1,2,3,4,5,6,7,8,9,10],
+    "power_usage_units": [5,6,5.5,6,6.2,15,16,15.5,6.1,5.8]
+}
+
+df = pd.DataFrame(data)
+
+THRESHOLD = 10
+
+df["Abnormal"] = df["power_usage_units"] > THRESHOLD
+
+print("\nSMART ELECTRICITY USAGE MONITOR REPORT\n")
+
+abnormal_found = False
+for index, row in df.iterrows():
+    if row["Abnormal"]:
+        abnormal_found = True
+        print(f"High Usage Detected at Time {row['time']} Usage {row['power_usage_units']} Units")
+
+if not abnormal_found:
+    print("Electricity usage is normal")
+
+plt.figure()
+plt.plot(df["time"], df["power_usage_units"], marker='o')
+plt.axhline(y=THRESHOLD)
+plt.xlabel("Time")
+plt.ylabel("Power Usage Units")
+plt.title("Smart Electricity Consumption Monitoring")
+plt.grid(True)
+plt.show()
